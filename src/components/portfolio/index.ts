@@ -1,0 +1,11 @@
+export { CursorGlow } from "./cursor-glow";
+export { Nav } from "./nav";
+export { Hero } from "./hero";
+export { HeroSlogan } from "./hero-slogan";
+export { About } from "./about";
+export { Projects } from "./projects";
+export { ProjectCard } from "./project-card";
+export { Stack } from "./stack";
+export { Experience } from "./experience";
+export { Education } from "./education";
+export { Contact } from "./contact";

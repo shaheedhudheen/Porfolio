@@ -1,44 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { memo, type ReactNode } from "react";
+import { useReveal } from "@/hooks/use-reveal";
+import { cn } from "@/lib/utils";
 
-export function Reveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: ReactNode;
-  delay?: number;
+interface RevealSectionProps {
+  id?: string;
   className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  children: ReactNode;
+}
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
+/**
+ * Portfolio section container that reveals itself once when scrolled into view,
+ * matching the `.reveal` / `.reveal.in` transition of the reference site.
+ */
+export const RevealSection = memo(function RevealSection({
+  id,
+  className,
+  children,
+}: RevealSectionProps) {
+  const { ref, visible } = useReveal(0.12);
 
   return (
-    <div
+    <section
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`${className} transition-all duration-700 ease-out will-change-transform ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-      }`}
+      id={id}
+      className={cn("portfolio-section reveal", visible && "in", className)}
     >
       {children}
-    </div>
+    </section>
   );
-}
+});

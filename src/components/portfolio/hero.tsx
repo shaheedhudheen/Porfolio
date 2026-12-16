@@ -1,62 +1,70 @@
-import { HERO } from "./data";
-import { Reveal } from "./reveal";
-import { Em, Pill, RichText } from "./ui";
+import { HERO, SITE } from "./data";
+import { HeroSlogan } from "./hero-slogan";
+import { RichText } from "./ui";
 
 export function Hero() {
   return (
-    <section id="top" className="relative flex min-h-screen flex-col">
-      <div className="mx-auto w-full max-w-[1200px] flex-1 px-6 pt-36 sm:pt-44 lg:px-10">
-        <Reveal>
-          <p className="font-mono text-xs text-white/50 sm:text-sm">
-            {HERO.eyebrow}
-            <span className="cursor-block" aria-hidden />
-          </p>
-        </Reveal>
-
-        <Reveal delay={120}>
-          <h1 className="mt-6 text-[clamp(2.55rem,6.6vw,6rem)] font-bold leading-[0.98] tracking-[-0.035em] text-white">
-            {HERO.titlePlain1} {HERO.titlePlain2} <Em>{HERO.titleAccent}</Em>{" "}
-            {HERO.titlePlain3}
-          </h1>
-        </Reveal>
-
-        <Reveal delay={240}>
-          <p className="mt-8 max-w-[640px] text-base leading-relaxed text-white/60 sm:text-lg">
-            <RichText parts={HERO.paragraph} />
-          </p>
-        </Reveal>
-
-        <Reveal delay={360}>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Pill href="#projects" variant="lime">
-              See the projects →
-            </Pill>
-            <Pill href="#contact">Get in touch</Pill>
-            <Pill href="https://github.com/shaheedhudheen" external>
-              GitHub ↗
-            </Pill>
-          </div>
-        </Reveal>
+    <section className="hero portfolio-section" id="top">
+      <div className="intro-line">
+        {HERO.eyebrow}
+        <span className="blink" aria-hidden />
       </div>
 
-      {/* stat bar */}
-      <Reveal delay={200} className="mt-20 sm:mt-24">
-        <div className="border-y border-white/10">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-px bg-white/10 px-0 lg:grid-cols-4">
-            {HERO.stats.map((s) => (
-              <div key={s.label} className="bg-[#0a0a0a] px-6 py-6 lg:px-10">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/35 sm:text-[11px]">
-                  {s.label}
-                </p>
-                <p className="mt-2.5 text-lg font-semibold text-white sm:text-xl">
-                  {s.value}
-                  {s.accent ? <Em>{s.accent}</Em> : null}
-                </p>
-              </div>
-            ))}
+      <h1>
+        <span className="line">
+          <span>{HERO.line1}</span>
+        </span>
+        <HeroSlogan slogans={HERO.slogans} />
+      </h1>
+
+      <p className="sub">
+        <RichText parts={HERO.paragraph} />
+      </p>
+
+      <div className="cta-row">
+        <a href="#work" className="btn primary">
+          See the projects <span className="arrow">→</span>
+        </a>
+        <a href="#contact" className="btn">
+          Get in touch
+        </a>
+        <a href={SITE.resumeUrl} className="btn" download>
+          Resume
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </a>
+      </div>
+
+      <div className="hud">
+        {HERO.stats.map((s) => (
+          <div key={s.label} className="cell">
+            <div className="k">{s.label}</div>
+            <div className="v">
+              {s.valuePrefix}
+              {s.valueAccent ? <em>{s.valueAccent}</em> : null}
+              {s.valueSuffix}
+            </div>
           </div>
-        </div>
-      </Reveal>
+        ))}
+      </div>
+
+      <div className="scroll-hint" aria-hidden>
+        <div className="line-down" />
+        scroll
+      </div>
     </section>
   );
 }

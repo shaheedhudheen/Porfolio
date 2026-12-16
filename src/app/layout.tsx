@@ -31,28 +31,31 @@ const jetbrainsMono = localFont({
   display: "swap",
 });
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
-  title: "Ahammed Shaheedhudheen — Software Developer",
+  title: "Ahammed Shaheedhudheen — Full Stack Developer",
   description:
-    "Software Developer crafting clean, user-focused digital experiences. Full-stack web, mobile and geospatial products with React, Next.js, Flutter and Node.js.",
+    "Software Engineer & Full Stack Developer with 3+ years of experience building scalable web, mobile, and cloud applications.",
   keywords: [
     "Ahammed Shaheedhudheen",
-    "Software Developer",
+    "Software Engineer",
     "Full Stack Developer",
     "React",
     "Next.js",
     "Flutter",
     "React Native",
     "Node.js",
-    "Kochi",
+    "FastAPI",
+    "Dubai",
     "Portfolio",
   ],
   authors: [{ name: "Ahammed Shaheedhudheen" }],
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: `${basePath}/favicon.svg` },
   openGraph: {
-    title: "Ahammed Shaheedhudheen — Software Developer",
+    title: "Ahammed Shaheedhudheen — Full Stack Developer",
     description:
-      "Software Developer crafting clean, user-focused digital experiences.",
+      "Software Engineer & Full Stack Developer building scalable web, mobile, and cloud applications.",
     type: "website",
   },
 };
@@ -73,7 +76,7 @@ export default function RootLayout({
       lang="en"
       className={`${michelangelus.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="antialiased">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
